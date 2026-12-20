@@ -89,7 +89,7 @@
       <header>
         <p class="eyebrow">Lash Create</p>
         <h1>Privacy <span class="it">Policy</span></h1>
-        <p class="updated">Last updated: 17 November 2026</p>
+        <p class="updated">Last updated: 20 December 2026</p>
       </header>
 
       <p>This app is provided by Fat Octopus Apps ("we", "us"). This Privacy Policy explains what information Lash Create handles and how. Please read the section that matches how you use the app.</p>
@@ -105,6 +105,8 @@
       <h2>Summary</h2>
       <ul>
         <li>The design tool keeps your photos and designs on your device. We have no server copy of your images.</li>
+        <li>Photo edits (Enhance quality and Perfect skin) are the one exception, and only when you tap them: that one photo is sent through our server to <strong>OpenAI</strong> to make the edit, and the edited picture comes straight back to your phone. We don't keep the photo or the result.</li>
+        <li>Photo edit packs are bought through Apple, or in the United States through <strong>Stripe</strong>. We keep a count of the edits on your account.</li>
         <li>The face tools work only inside the design studio, on your device. No facial recognition, nothing about a face is stored or sent anywhere, we collect no biometric data, and a saved result is an ordinary picture.</li>
         <li>Business plans require an email-and-password account and store the salon data you enter (including your clients' details) in the cloud.</li>
         <li>Business plans can optionally publish a public booking page. It shows the salon details you choose (including an optional cover photo), and lets clients send you a booking request with their contact details.</li>
@@ -197,6 +199,13 @@
       <p><strong>Result photos you publish:</strong> you can choose to publish a result photo to your public booking page and directory listing as recent work. When you do, a public copy of that photo is stored in Firebase Storage so those pages can display it, and it can then be seen by anyone with the link and indexed by search engines. Because a result photo can show a client, you publish it on the basis set out under <em>Your public booking page</em> and <em>Your responsibilities</em>. When you delete the result photo in the app, we remove the published copy from your booking page and directory and delete the stored file.</p>
       <p><strong>Booking-page logo and cover banner</strong> are stored publicly for the same reason: because your booking page is public, these images are stored so that anyone with the page link can view them. They are business branding you choose to publish. As noted above, embedded metadata is stripped from them on upload.</p>
 
+      <h2>Photo edits (Enhance quality and Perfect skin)</h2>
+      <p>Enhance quality and Perfect skin improve a photo with an image model run by <strong>OpenAI</strong>. They are the only tools in Lash Create that send a photo off your device, and they only do so when you tap them and confirm. Before the first edit you are asked to confirm that your client agreed to their photo being enhanced online.</p>
+      <p><strong>What is sent.</strong> The photo you are editing, reduced to at most 1536 pixels on its longest side, and a short note of what the design contains (for example lashes, brows, makeup or hair colour) so the edit knows what to improve. It travels encrypted to our server (Google Cloud Functions), which passes it to OpenAI and returns the edited picture to your phone. No name, client record, face points or other details are sent with it.</p>
+      <p><strong>What is kept.</strong> We do not store the photo or the edited picture, and we do not write them to our logs. The edited picture is saved only where you save it yourself, like any other photo. OpenAI processes the photo to make the edit under its <a href="https://openai.com/policies/">API policies</a>: it does not use it to train its models, and may keep it for up to 30 days to detect abuse before deleting it.</p>
+      <p><strong>Your edit balance.</strong> To count edits we keep, for your account, how many free edits you have used this month, how many edits you have bought, which plan gives you free edits, and a record of each purchase (the pack, the number of edits and the store's reference for it). We also keep a monthly total of edits made by everyone, with no link to any person. These records hold no photos.</p>
+      <p>Because a photo can show a client, only send photos you have permission to edit this way.</p>
+
       <h2>Face data</h2>
       <p>Lash Create reads the shape of a face in a photo so its editing tools work on the face and nothing else. All of this happens entirely on your device. Four things are used:</p>
       <ul>
@@ -205,7 +214,7 @@
         <li><strong>A face parsing model</strong> (Google's MediaPipe selfie multiclass segmentation model, built into the app) labels each pixel as face skin, hair, body skin, clothing or background, so Beautify moves the face together with its hair while the background stays where it is, Even skin, Redness, Wrinkles and the contours touch only face skin, and blemish removal never borrows from hair.</li>
         <li><strong>A face mesh model</strong> (Google's MediaPipe Face Mesh, built into the app) places 478 points over the face, with a relative depth for each, so brows can be laid on the brows, Brow bleach can lighten the real brows toward the skin around them, and the Beautify tools follow the exact edges of the brows, eyes, lips and jaw. The same points tell Even skin, Redness, Wrinkles, Eye bags, Smile lines and the face, nose and philtrum contours where to work, and keep the eyes, brows, lips and nostrils out of them. Their relative depth also lets the Lens slider in Adjustment change the apparent lens of the whole picture.</li>
       </ul>
-      <p>No facial recognition is performed. The face tools are used only in the app's design studio, while you edit a photo. The face points are worked out on your device, are never saved or sent anywhere, and are never used to recognise or identify anyone, or to tell one face from another. They describe only where things are in that one photo, and they are used only to place lashes and brows and to apply the edits you choose.</p>
+      <p>No facial recognition is performed. (A photo you choose to send for a photo edit is a picture, not face data: the face points described here are never sent with it. See <em>Photo edits</em> above.) The face tools are used only in the app's design studio, while you edit a photo. The face points are worked out on your device, are never saved or sent anywhere, and are never used to recognise or identify anyone, or to tell one face from another. They describe only where things are in that one photo, and they are used only to place lashes and brows and to apply the edits you choose.</p>
       <p>We do not collect face data or biometric data of any kind. None of it ever reaches us, so we cannot see the face points and cannot tell when the face tools are used.</p>
       <p>This face data exists only in memory during the current editing session. It is not saved to disk, exported, transmitted to a server (ours, Google's, Apple's or anyone else's), shared with any third party, or used for any other purpose. It is never used for advertising, marketing, analytics or profiling. It is released from memory as soon as you close the editor, open a different photo, or quit the app. Both face models run inside the app and make no network connection.</p>
       <p>When you save a design or an edited photo, it is saved as an ordinary picture, like any other photo: on your phone, and on Business plans also in your salon's private storage as described above. The face points and pixel labels are not part of it and are not kept anywhere.</p>
@@ -213,7 +222,10 @@
       <h2>Subscriptions &amp; payments</h2>
       <p>Lash Create offers auto-renewable subscriptions (Premium for the design tool, and Individual and Salon plans for Business). These <strong>app subscription</strong> payments are processed by Apple via the App Store, and we never see your payment information. (Payments a salon takes from its own clients are separate and handled by Stripe — see <em>Online payments</em> above.)</p>
       <p>We use <strong>RevenueCat</strong> to manage subscription status and entitlements. When you subscribe, RevenueCat receives your purchase details from Apple (such as the product, price, currency, and Apple's purchase receipt) and an identifier for your account (your account's unique identifier for Business plans, or an anonymous identifier otherwise). This is used only to determine whether your subscription is active and which features to unlock.</p>
+      <p><strong>Photo edit packs.</strong> Packs of photo edits are one-time purchases. They are processed by Apple like subscriptions, and RevenueCat tells our server which pack was bought so the edits can be added to your account. In the United States you can instead buy them on a secure <strong>Stripe</strong> checkout page opened from the app, paying by card or Apple Pay: Stripe collects your card details and your email address for the receipt, and we receive only the pack, the amount and Stripe's reference for the payment. We never see card numbers. Bought edits do not expire; free monthly edits are renewed each month while your plan is active.</p>
       <p>Apple's handling of purchase data is governed by <a href="https://www.apple.com/legal/privacy/">Apple's Privacy Policy</a>, and RevenueCat's by <a href="https://www.revenuecat.com/privacy/">RevenueCat's Privacy Policy</a>.</p>
+
+      <p><strong>Free code offers.</strong> If you ask for a free App Store code on our website, we collect your <strong>email address</strong>, the plan and answers you chose, your language, and which link brought you to the page. We use them to email you the code, to make sure each email claims only one, and to see which links people used. Our email provider, <strong>Resend</strong>, delivers the message. To stop abuse we also count requests per connection using a scrambled (hashed) form of your IP address, which is deleted after about two days. We don't use your email for marketing from this form. We keep the record of your claim so it can't be made twice, and you can ask us to delete it at any time. When you redeem the code, Apple handles the subscription under its own terms.</p>
 
       <h2>Advertising, analytics &amp; tracking</h2>
       <p>We use two measurement tools to understand how people find and use the app:</p>
@@ -240,7 +252,8 @@
       <ul>
         <li><strong>Apple</strong> — App Store subscription payments and push-notification delivery.</li>
         <li><strong>Google (Firebase)</strong> — account authentication, cloud database (Firestore), file storage (Firebase Storage), push notifications (Cloud Messaging), and analytics, for Business plans and app measurement.</li>
-        <li><strong>Stripe</strong> — processing the payments a salon takes from its own clients (deposits, full payment, no-show fees, gift cards, bundles, and shop orders).</li>
+        <li><strong>Stripe</strong> — processing the payments a salon takes from its own clients (deposits, full payment, no-show fees, gift cards, bundles, and shop orders), and photo edit packs bought in the United States.</li>
+        <li><strong>OpenAI</strong> — making photo edits (Enhance quality and Perfect skin) from the photo you choose to send.</li>
         <li><strong>RevenueCat</strong> — subscription status and entitlement management.</li>
         <li><strong>Resend</strong> — sending account emails, and the booking-page confirmation, consent, and shop order and dispatch emails, on our behalf.</li>
         <li><strong>TikTok</strong> — advertising measurement and attribution.</li>
@@ -252,13 +265,14 @@
         <li><strong>Client and salon records.</strong> You can delete individual clients, appointments, or other records from inside the app at any time; deleting a record also deletes its associated photos from cloud storage, and if a result photo was published to your booking page or directory, deleting it also removes the public copy.</li>
         <li><strong>Your account and salon.</strong> You can delete your account in the app, from your Profile. If you are the owner, this also deletes the salon and its data. If you are a staff member, it deletes your account and removes you from the salon, and the salon's data stays with the salon. You can also contact us at <a href="mailto:support@lashcreate.app">support@lashcreate.app</a> and we will delete it for you.</li>
         <li><strong>Subscriptions.</strong> You can cancel any time in iOS Settings; cancelling does not delete your data.</li>
+        <li><strong>Photo edits.</strong> Photos sent for an edit are not kept by us (OpenAI may keep them for up to 30 days, as above). Your edit balance and purchase records are kept while you have your account, so bought edits stay yours. Deleting your account deletes them too, along with any edits you have left; you can also email <a href="mailto:support@lashcreate.app">support@lashcreate.app</a> to have them deleted.</li>
       </ul>
 
       <h2>Security</h2>
       <p>Data sent to and from the cloud is encrypted in transit. Account access is protected by your email and password, and salon data is restricted so that only the salon's active owner and staff can access it. No method of storage or transmission is completely secure, but we take reasonable steps to protect your information.</p>
 
       <h2>International transfers</h2>
-      <p>Our service providers, including Google, Stripe, RevenueCat, and TikTok, may process data on servers located in the United States and other countries. Where data is transferred internationally, those providers apply appropriate safeguards.</p>
+      <p>Our service providers, including Google, OpenAI, Stripe, RevenueCat, and TikTok, may process data on servers located in the United States and other countries. Where data is transferred internationally, those providers apply appropriate safeguards.</p>
 
       <h2>Children</h2>
       <p>Lash Create is not directed to children. We do not knowingly collect personal information from children under 13, and the advertising measurement described above relies on tracking only where permission has been granted through iOS. If you believe a child has used the app, contact us and we will help.</p>
